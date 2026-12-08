@@ -1,0 +1,1 @@
+Este é o perfil-alvo do servidor/modpack Pixelmon Storm. Não é um pacote de mods instalável por si só. Importe o ZIP CurseForge autorizado pela tela Modpacks do launcher. OptiFine HD U G8 deve ser testado separadamente com Forge 36.2.34.

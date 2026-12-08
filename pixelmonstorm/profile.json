@@ -1,0 +1,25 @@
+{
+  "launcher": "Pixelmon Storm",
+  "profileName": "Pixelmon Storm 1.16.5",
+  "minecraft": "1.16.5",
+  "loader": {
+    "name": "Forge",
+    "version": "36.2.34"
+  },
+  "mods": [
+    {
+      "name": "Pixelmon",
+      "version": "9.1.13",
+      "distribution": "CurseForge authorized modpack import"
+    }
+  ],
+  "optionalMods": [
+    {
+      "name": "OptiFine",
+      "version": "HD U G8",
+      "status": "compatibility_not_verified"
+    }
+  ],
+  "installMethod": "Import a legally obtained CurseForge modpack ZIP using the in-app Modpacks screen.",
+  "readyToLaunch": false
+}
