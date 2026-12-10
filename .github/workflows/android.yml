@@ -11,11 +11,14 @@ permissions:
 jobs:
   build-debug:
     runs-on: ubuntu-22.04
+    timeout-minutes: 60
     env:
       CURSEFORGE_API_KEY: ${{ secrets.CURSEFORGE_API_KEY }}
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Java 17
         uses: actions/setup-java@v4
@@ -26,13 +29,36 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Install NDK and CMake
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-36" \
+            "ndk;29.0.14206865" \
+            "cmake;3.22.1"
+
+      - name: Create debug keystore
+        run: |
+          if [ ! -f app_mojo/debug.keystore ]; then
+            keytool -genkeypair -v \
+              -keystore app_mojo/debug.keystore \
+              -storepass android -keypass android \
+              -alias androiddebugkey \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -dname "CN=Android Debug,O=Android,C=US"
+          fi
+
       - name: Build Pixelmon Storm debug APK
-        run: gradle :app_mojo:assembleFullDebug
+        run: |
+          chmod +x gradlew
+          ./gradlew :app_mojo:assembleFullDebug --stacktrace
 
       - name: Rename APK
         run: |
           mkdir -p out
-          cp app_mojo/build/outputs/apk/full/debug/app_mojo-full-debug.apk out/Pixelmon-Storm-debug.apk
+          APK=$(find app_mojo/build/outputs/apk/full/debug -name "*.apk" | head -n 1)
+          echo "APK encontrado: $APK"
+          cp "$APK" out/Pixelmon-Storm-debug.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
