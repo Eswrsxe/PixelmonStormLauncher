@@ -65,7 +65,18 @@ public class AsyncAssetManager {
         ProgressLayout.setProgress(ProgressLayout.EXTRACT_SINGLE_FILES, 0);
         sExecutorService.execute(() -> {
             try {
+                // Pixelmon Storm touchscreen preset. Existing player layouts are never overwritten.
+                File controlsPreset = new File(Tools.CTRLMAP_PATH, "default.json");
+                boolean hadControlsPreset = controlsPreset.isFile() && controlsPreset.length() > 0L;
                 Tools.copyAssetFile(ctx, "default.json", Tools.CTRLMAP_PATH, false);
+                // Keep a separately selectable copy for existing users without replacing their default.
+                Tools.copyAssetFile(ctx.getAssets(), "pixelstorm/pixelstorm_controls.json",
+                        new File(Tools.CTRLMAP_PATH, "Pixelmon Storm.json"), false);
+                if (!hadControlsPreset && controlsPreset.isFile()) {
+                    Log.i("PixelmonStorm", "Installed bundled Pixelmon Storm touchscreen controls as the default layout");
+                }
+                // Pixelmon Storm preset: install the supplied Pixelmon config only when absent.
+                Tools.copyAssetFile(ctx, "pixelstorm/pixelmon_config.yml", Tools.DIR_GAME_NEW + "/config/pixelmon", false);
                 Tools.copyAssetFile(ctx, "launcher_profiles.json", Tools.DIR_GAME_NEW, false);
                 Tools.copyAssetFile(ctx,"resolv.conf",Tools.DIR_DATA, false);
             } catch (IOException e) {

@@ -34,7 +34,8 @@ public class OptiFineInstallFragment extends ModVersionListFragment<OptiFineUtil
     }
     @Override
     public OptiFineUtils.OptiFineVersions loadVersionList() throws IOException {
-        return OptiFineUtils.downloadOptiFineVersions();
+        // Keep the Pixelmon Storm install flow pinned to the requested 1.16.5 HD U G8 build.
+        return OptiFineUtils.filterPixelmonStormVersion(OptiFineUtils.downloadOptiFineVersions());
     }
 
     @Override
@@ -44,6 +45,9 @@ public class OptiFineInstallFragment extends ModVersionListFragment<OptiFineUtil
 
     private void createInstance(OptiFineUtils.OptiFineVersion version, ModloaderListenerProxy listenerProxy) {
         try {
+            if (!OptiFineUtils.isPixelmonStormTarget(version)) {
+                throw new IOException("Versão OptiFine incompatível com o perfil Pixelmon Storm.");
+            }
             ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 0);
             new OptiFineDownloadTask(version).prepareForInstall();
             InstanceInstaller instanceInstaller = OptiFineUtils.createInstaller(version);

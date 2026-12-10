@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App name part -->
-    <string name="app_short_name">Pixelmon Storm</string>
+    <string name="app_short_name">MJLauncher</string>
     <!-- Action bar part -->
     <!-- Languages list part -->
     <!-- Login strings -->
@@ -13,7 +13,7 @@
     <!-- AlertDialog title -->
     <string name="alerttitle_installmod">Selecione um instalador de mod</string>
     <!-- Error messages -->
-    <string name="error_fatal">O Pixelmon Storm parou de funcionar inesperadamente</string>
+    <string name="error_fatal">O MJLauncher parou de funcionar inesperadamente</string>
     <string name="error_no_version">Nenhuma versão!</string>
     <string name="error_show_more">Mostrar mais</string>
     <string name="error_show_less">Mostrar menos</string>
@@ -364,8 +364,4 @@
     <string name="local_login_bad_username_title">Nome de usuário inadequado</string>
     <string name="local_login_bad_username_text">O nome de usuário deve ter entre 3 a 16 caracteres, deve conter somente letras latinas, número de 0 a 9 e sublinhados.</string>
     <string name="quick_setting_title">Configurações rápidas</string>
-    <string name="mcl_button_modpacks">Modpacks / Pixelmon Storm</string>
-    <string name="pixelmon_storm_header">PIXELMON STORM</string>
-    <string name="pixelmon_storm_subtitle">Seu mundo Pixelmon começa aqui</string>
-    <string name="pixelmon_storm_target">PERFIL-ALVO  •  Minecraft 1.16.5  •  Forge 36.2.34</string>
 </resources>

@@ -11,6 +11,7 @@ import com.google.gson.JsonObject;
 import com.kdt.mcgui.ProgressLayout;
 
 import git.artdeell.mojo.Tools;
+import git.artdeell.mojo.modding.PixelmonStormSetup;
 import git.artdeell.mojo.downloader.AcquireableTaskMetadata;
 import git.artdeell.mojo.downloader.Downloader;
 import git.artdeell.mojo.tasks.mojson.mirrors.DownloadMirror;
@@ -183,40 +184,56 @@ public class CurseforgeApi implements ModpackApi{
             try {
                 new CurseDownloader().start(curseManifest, instanceDestination);
             }catch (InterruptedException e) {
-                throw new IOException("NIY: InterruptedException", e);
+                Thread.currentThread().interrupt();
+                throw new IOException("A instalação do modpack foi interrompida", e);
             }
+            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 96,
+                    R.string.pixelstorm_modpack_files_complete);
             String overridesDir = "overrides";
             if(curseManifest.overrides != null) overridesDir = curseManifest.overrides;
             ZipUtils.zipExtract(modpackZipFile, overridesDir, instanceDestination);
+            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 98,
+                    R.string.pixelstorm_modpack_files_complete);
+            // Install the bundled config in this instance, never over an existing config.
+            PixelmonStormSetup.applyPixelmonConfig(instanceDestination);
+            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 99,
+                    R.string.pixelstorm_modpack_files_complete);
             return createInfo(curseManifest.minecraft);
         }
     }
 
-    private LoaderInstaller createInfo(CurseManifest.CurseMinecraft minecraft) {
+    private LoaderInstaller createInfo(CurseManifest.CurseMinecraft minecraft) throws IOException {
+        if (minecraft == null || minecraft.modLoaders == null || minecraft.modLoaders.length == 0) {
+            throw new IOException("O manifesto do modpack não informa um carregador válido.");
+        }
         CurseManifest.CurseModLoader primaryModLoader = null;
         for(CurseManifest.CurseModLoader modLoader : minecraft.modLoaders) {
-            if(modLoader.primary) {
+            if(modLoader != null && modLoader.primary) {
                 primaryModLoader = modLoader;
                 break;
             }
         }
         if(primaryModLoader == null) primaryModLoader = minecraft.modLoaders[0];
+        if (primaryModLoader == null || primaryModLoader.id == null) {
+            throw new IOException("O manifesto do modpack contém um carregador inválido.");
+        }
         String modLoaderId = primaryModLoader.id;
         int dashIndex = modLoaderId.indexOf('-');
+        if (dashIndex <= 0 || dashIndex == modLoaderId.length() - 1) {
+            throw new IOException("Identificador de Forge inválido no manifesto: " + modLoaderId);
+        }
         String modLoaderName = modLoaderId.substring(0, dashIndex);
         String modLoaderVersion = modLoaderId.substring(dashIndex+1);
         Log.i("CurseforgeApi", modLoaderId + " " + modLoaderName + " "+modLoaderVersion);
-        LoaderInstaller loaderInstaller;
         switch (modLoaderName) {
             case "forge":
-                return new ForgelikeLoaderInstaller(ForgelikeUtils.FORGE_UTILS, minecraft.version, modLoaderVersion);
+                return PixelmonStormSetup.createPinnedForgeInstaller(minecraft.version, modLoaderVersion);
             case "fabric":
-                return new FabriclikeLoaderInstaller(FabriclikeUtils.FABRIC_UTILS, minecraft.version, modLoaderVersion);
+                throw new IOException("Este perfil Pixelmon Storm usa Forge " + PixelmonStormSetup.FORGE_VERSION + ", não Fabric.");
             case "neoforge":
-                return new ForgelikeLoaderInstaller(ForgelikeUtils.NEOFORGE_UTILS, minecraft.version, modLoaderVersion);
+                throw new IOException("Este perfil Pixelmon Storm usa Forge " + PixelmonStormSetup.FORGE_VERSION + ", não NeoForge.");
             default:
-                return null;
-            //TODO: Quilt is also Forge? How does that work?
+                throw new IOException("Carregador não suportado pelo perfil Pixelmon Storm: " + modLoaderName);
         }
     }
 

@@ -89,3 +89,32 @@ Any code change to this repository should be submitted as a pull request. The de
 - [alsoft](https://github.com/kcat/openal-soft/) (Audio output library): [GNU Library General Public License](https://github.com/kcat/openal-soft/blob/master/COPYING) and [Modified PFFFT](https://github.com/kcat/openal-soft/blob/master/LICENSE-pffft).
 - [oboe](https://github.com/google/oboe): [Apache License 2.0](https://github.com/google/oboe/blob/main/LICENSE).
 - Thanks to [Mineskin](https://mineskin.eu/) for providing Minecraft avatars.
+
+
+## Pixelmon Storm Launcher V2 — par 2
+
+- Adicionada uma apresentação de progresso própria para orientação paisagem, com identidade visual Pixelmon Storm.
+- Melhoradas as etapas visíveis da instalação CurseForge: preparação, download/verificação dos arquivos, aplicação de overrides e finalização. O downloader existente continua exibindo MB baixados e velocidade quando essa informação está disponível.
+- A instalação continua usando o mecanismo CurseForge já presente no Mojo; esta versão não afirma ter instalado/testado o Forge 36.2.34 nem o OptiFine automaticamente.
+
+**Build e teste:** não executados neste ambiente. Gere o APK pelo workflow do GitHub Actions e valide em um aparelho antes de distribuir.
+
+
+## Pixelmon Storm Launcher V3 — par 3
+
+- Perfil de instalação CurseForge configurado para Minecraft **1.16.5** e Forge **36.2.34**. Manifestos com outra versão de Minecraft ou outro loader são recusados com mensagem clara, em vez de criar uma instalação incompatível.
+- O perfil usa o instalador Forge já integrado ao MojoLauncher e seu agente `forge_installer`; o instalador é iniciado na atividade AWT interna do launcher. A conclusão automática ainda precisa ser confirmada em aparelho real.
+- A configuração fornecida do Pixelmon foi integrada como asset e é copiada para `config/pixelmon/config.yml` dentro da pasta da instância durante a importação CurseForge. Uma configuração já existente e não vazia nunca é sobrescrita.
+- O arquivo incluído foi comparado byte a byte com o `config.yml` fornecido para este projeto.
+
+**Limitações de validação:** não foi possível executar uma compilação Android completa nem testar Forge/Pixelmon em dispositivo neste ambiente. A configuração é copiada para o caminho definido pelo projeto; a leitura efetiva desse YAML pelo Pixelmon 9.1.13 deve ser confirmada no jogo. OptiFine HD U G8 continua fora deste par e não está sendo declarado compatível.
+
+
+## Pixelmon Storm Launcher V4 — par 4
+
+- O fluxo de OptiFine foi limitado ao build **HD U G8 para Minecraft 1.16.5**. Outras versões não são apresentadas pelo seletor Pixelmon Storm e a criação do instalador valida novamente o alvo e o URL HTTPS. O download e a instalação continuam usando o instalador OptiFine já existente no MojoLauncher.
+- **Importante:** o fluxo original do Mojo cria uma instância separada chamada OptiFine; este par ainda não injeta o OptiFine dentro da instância CurseForge/Forge do Pixelmon Storm. A compatibilidade conjunta com Forge 36.2.34 e Pixelmon 9.1.13 não foi certificada em aparelho.
+- Os controles touchscreen fornecidos foram adicionados como layout padrão para instalações novas e como layout selecionável **Pixelmon Storm.json**. Arquivos de controle já existentes nunca são sobrescritos.
+- O layout foi validado como JSON e usa o formato de controles versão 8, suportado pelo conversor do MojoLauncher.
+
+**Validação:** ZIP íntegro e JSON válido. A compilação Android e os testes em aparelho ainda precisam ser executados; não há APK validado nesta entrega.

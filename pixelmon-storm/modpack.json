@@ -1,0 +1,13 @@
+{
+  "launcher": "Pixelmon Storm",
+  "minecraft": "1.16.5",
+  "forge": "36.2.34",
+  "pixelmon": "9.1.13",
+  "curseforgeProject": "pixelmonstorm",
+  "curseforgePage": "https://www.curseforge.com/minecraft/modpacks/pixelmonstorm/preview",
+  "optifine": "HD U G8",
+  "optifineAutoInstall": false,
+  "optifineNote": "Compatibility with Forge 36.2.34 must be validated on-device before enabling automatic installation.",
+  "discord": "https://discord.gg/JnAdcZXZV",
+  "authentication": ["Microsoft", "Local offline profile for offline-mode servers only"]
+}

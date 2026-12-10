@@ -50,6 +50,11 @@ public class ContextExecutor {
      * Set the Activity that this ContextExecutor will use for executing tasks
      * @param activity the activity to be used
      */
+    /** Returns the live application context for background installation tasks. */
+    public static Application getApplication() {
+        return Tools.getWeakReference(sApplication);
+    }
+
     public static void setActivity(Activity activity) {
         sActivity = new WeakReference<>(activity);
     }

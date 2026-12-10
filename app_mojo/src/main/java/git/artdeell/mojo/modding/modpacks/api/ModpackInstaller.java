@@ -29,6 +29,10 @@ public class ModpackInstaller {
         LoaderInstaller loaderInstaller;
         Instance instance = Instances.createInstance(i-> i.name = title, modpackName.substring(0, Math.min(16,modpackName.length())));
         try {
+            // The CurseForge/Modrinth installers report their own file-level progress.
+            // This message fills the transition between archive download and extraction.
+            ProgressLayout.setProgress(ProgressLayout.INSTALL_MODPACK, 0,
+                    R.string.pixelstorm_modpack_preparing);
             // Install the modpack
             loaderInstaller = installFunction.installModpack(modpackFile, instance.getGameDirectory());
 
