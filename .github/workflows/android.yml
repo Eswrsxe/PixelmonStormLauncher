@@ -29,6 +29,21 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Restore symlinks (upload pelo site vira arquivo de texto)
+        run: |
+          cd app_mojo/src/main/jni
+          for name in sdl glfw mojoexec; do
+            if [ -f "$name" ] && [ ! -L "$name" ]; then
+              target=$(tr -d '\r\n' < "$name")
+              target=${target%/}
+              echo "Recriando symlink: $name -> $target"
+              rm "$name"
+              ln -s "$target" "$name"
+            fi
+          done
+          ls -la
+          test -f sdl/CMakeLists.txt && test -f glfw/CMakeLists.txt && test -f mojoexec/CMakeLists.txt
+
       - name: Install NDK and CMake
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
